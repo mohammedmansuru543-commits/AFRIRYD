@@ -1,153 +1,161 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AFRIRYD | African Motorcycle Marketplace</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f6f8;
-      color: #17202a;
-    }
-    header {
-      background: #101820;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 32px; }
-    header p { color: #cbd5e1; }
-    nav {
-      background: #17202a;
-      padding: 14px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      margin: 0 10px;
-      text-decoration: none;
-    }
-    .hero {
-      background: #dcefe6;
-      padding: 45px 20px;
-      text-align: center;
-    }
-    .hero h2 { font-size: 30px; }
-    .search {
-      width: 90%;
-      max-width: 550px;
-      padding: 15px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-    .container { padding: 25px; }
-    .listings {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 18px;
-    }
-    .bike {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px #ddd;
-    }
-    .bike .emoji { font-size: 65px; }
-    .price { color: #16834a; font-weight: bold; }
-    button {
-      background: #16834a;
-      color: white;
-      border: 0;
-      padding: 12px 18px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    footer {
-      background: #101820;
-      color: white;
-      padding: 25px;
-      text-align: center;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIRYD | African Motorcycle Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090909;color:#fff}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:28px;font-weight:bold;color:#d6ad50;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:#d6ad50}
+.hero{padding:85px 7%;background:linear-gradient(110deg,#171717,#080808)}
+.hero h1{font-size:clamp(35px,6vw,65px);max-width:650px;line-height:1.1}
+.hero h1 span{color:#d6ad50}
+.hero p{color:#aaa;margin:20px 0;font-size:17px}
+.btn{display:inline-block;background:#d6ad50;color:#111;padding:14px 24px;border-radius:5px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.btn:hover{background:#f1ce79}
+.secondary{background:transparent;border:1px solid #d6ad50;color:#d6ad50;margin-left:8px}
+.search-area{padding:30px 7%;background:#141414}
+.search-area h2{margin-bottom:15px}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input,.search select{padding:14px;border-radius:5px;border:1px solid #444;background:#222;color:white;flex:1;min-width:150px}
+section{padding:55px 7%}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.section-heading h2{font-size:27px}
+.gold{color:#d6ad50}
+.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#171717;border:1px solid #303030;border-radius:9px;overflow:hidden}
+.bike-image{height:155px;background:#242424;display:flex;align-items:center;justify-content:center;font-size:65px}
+.card-content{padding:18px}
+.card h3{margin-bottom:9px}
+.price{color:#d6ad50;font-size:21px;font-weight:bold;margin:12px 0}
+.details{color:#aaa;font-size:13px;margin-bottom:16px}
+.card .btn{width:100%;text-align:center}
+.empty{color:#aaa;grid-column:1/-1}
+.sell{background:#171717;text-align:center;border-top:1px solid #333;border-bottom:1px solid #333}
+.sell h2{font-size:32px;margin-bottom:15px}
+.sell p{color:#aaa;margin-bottom:22px}
+footer{padding:35px 7%;background:#050505;color:#888;text-align:center;line-height:2}
+footer strong{color:#d6ad50}
+@media(max-width:650px){
+header{flex-wrap:wrap;gap:15px}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:12px}
+nav a{margin:0}
+.hero{padding:65px 7%}
+.secondary{margin:10px 0 0}
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>AFRIRYD</h1>
-    <p>African Motorcycle Marketplace</p>
-  </header>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#bikes">Motorcycles</a>
-    <a href="#sell">Sell a Bike</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header>
+<div class="logo">AFRIRYD</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#motorcycles">Motorcycles</a>
+<a href="#sell">Sell a Bike</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
 
-  <section class="hero" id="home">
-    <h2>Find Your Next Ride</h2>
-    <p>Discover motorcycles from sellers across Africa.</p>
-    <input class="search" id="search"
-      placeholder="Search motorcycle brand or model...">
-  </section>
+<main>
+<div class="hero" id="home">
+<h1>RIDE YOUR DREAM.<br><span>OWN YOUR ROAD.</span></h1>
+<p>African Motorcycle Marketplace. Discover motorcycles, connect with sellers and find your next ride.</p>
+<a href="#motorcycles" class="btn">Explore Motorcycles</a>
+<a href="#sell" class="btn secondary">Advertise Your Bike</a>
+</div>
 
-  <section class="container" id="bikes">
-    <h2>Featured Motorcycles</h2>
-    <div class="listings" id="listings">
-      <div class="bike">
-        <div class="emoji">🏍️</div>
-        <h3>Kawasaki Motorcycles</h3>
-        <p>Explore available Kawasaki bikes.</p>
-        <p class="price">Contact seller</p>
-        <button onclick="contactSeller()">Contact Seller</button>
-      </div>
-      <div class="bike">
-        <div class="emoji">🏍️</div>
-        <h3>Yamaha Motorcycles</h3>
-        <p>Explore available Yamaha bikes.</p>
-        <p class="price">Contact seller</p>
-        <button onclick="contactSeller()">Contact Seller</button>
-      </div>
-      <div class="bike">
-        <div class="emoji">🏍️</div>
-        <h3>Honda Motorcycles</h3>
-        <p>Explore available Honda bikes.</p>
-        <p class="price">Contact seller</p>
-        <button onclick="contactSeller()">Contact Seller</button>
-      </div>
-    </div>
-  </section>
+<div class="search-area">
+<h2>Find Your Motorcycle</h2>
+<div class="search">
+<input id="searchInput" type="search" placeholder="Search motorcycle name...">
+<select id="brandFilter">
+<option value="">All brands</option>
+<option>Honda</option>
+<option>Yamaha</option>
+<option>Kawasaki</option>
+<option>Suzuki</option>
+<option>CFMoto</option>
+</select>
+<select id="locationFilter">
+<option value="">All locations</option>
+<option>Accra</option>
+<option>Kumasi</option>
+<option>Kasoa</option>
+</select>
+<button class="btn" onclick="filterBikes()">Search</button>
+</div>
+</div>
 
-  <section class="container" id="sell">
-    <h2>Want to Sell Your Motorcycle?</h2>
-    <p>AFRIRYD connects motorcycle sellers and buyers across Africa.</p>
-    <button onclick="alert('Seller registration coming soon!')">
-      Start Selling
-    </button>
-  </section>
+<section id="motorcycles">
+<div class="section-heading">
+<h2>Featured <span class="gold">Motorcycles</span></h2>
+</div>
+<div class="bikes" id="bikeList"></div>
+</section>
 
-  <footer id="contact">
-    <h2>AFRIRYD</h2>
-    <p>Connecting Africa Through Motorcycles.</p>
-    <p>© 2026 AFRIRYD</p>
-  </footer>
+<section class="sell" id="sell">
+<h2>Have a Motorcycle to Sell?</h2>
+<p>Join AFRIRYD and showcase your motorcycle to potential buyers.</p>
+<p><strong class="gold">Free seller listings at launch!</strong></p>
+<a href="mailto:hello@afriryd.com" class="btn">Contact Us to Advertise</a>
+</section>
+</main>
 
-  <script>
-    function contactSeller() {
-      alert("Seller contact details will be available soon!");
-    }
+<footer id="contact">
+<strong>AFRIRYD</strong><br>
+African Motorcycle Marketplace<br>
+Starting in Ghana. Expanding across West Africa.<br>
+© 2026 AFRIRYD. All rights reserved.
+</footer>
 
-    document.getElementById("search").addEventListener("input", function() {
-      const query = this.value.toLowerCase();
-      document.querySelectorAll(".bike").forEach(function(bike) {
-        bike.style.display = bike.innerText.toLowerCase().includes(query)
-          ? "block" : "none";
-      });
-    });
-  </script>
+<script>
+const bikes=[
+{name:"Honda CBR 600",brand:"Honda",location:"Accra",price:"GH₵45,000",year:"2018",engine:"600cc"},
+{name:"Yamaha R6",brand:"Yamaha",location:"Kumasi",price:"GH₵65,000",year:"2019",engine:"600cc"},
+{name:"Kawasaki Ninja 400",brand:"Kawasaki",location:"Accra",price:"GH₵38,000",year:"2021",engine:"400cc"},
+{name:"CFMoto 400NK",brand:"CFMoto",location:"Kasoa",price:"GH₵32,000",year:"2022",engine:"400cc"}
+];
+
+function showBikes(items){
+const list=document.getElementById("bikeList");
+list.innerHTML="";
+if(items.length===0){
+list.innerHTML='<p class="empty">No motorcycles found. Try another search.</p>';
+return;
+}
+items.forEach(bike=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<div class="bike-image">🏍️</div>
+<div class="card-content">
+<h3>${bike.name}</h3>
+<div class="details">${bike.year} · ${bike.engine} · ${bike.location}</div>
+<div class="price">${bike.price}</div>
+<div class="details">Seller contact will be available when listings are connected.</div>
+</div>`;
+list.appendChild(card);
+});
+}
+
+function filterBikes(){
+const search=document.getElementById("searchInput").value.toLowerCase();
+const brand=document.getElementById("brandFilter").value;
+const location=document.getElementById("locationFilter").value;
+const results=bikes.filter(b=>
+b.name.toLowerCase().includes(search)&&
+(!brand||b.brand===brand)&&
+(!location||b.location===location)
+);
+showBikes(results);
+}
+
+showBikes(bikes);
+</script>
 </body>
 </html>
